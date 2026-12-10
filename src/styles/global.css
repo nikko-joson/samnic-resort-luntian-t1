@@ -1,23 +1,23 @@
 @import "tailwindcss";
 @import "@fontsource-variable/bricolage-grotesque";
 @import "@fontsource-variable/figtree";
+@import "./base.css";
 
 @theme {
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
-  --color-ink: #16281c;
-  --color-deep: #0f2016;
-  --color-forest: #1f4a30;
-  --color-leaf: #3f7a4f;
-  --color-mist: #f4f7f1;
-  --color-line: #d5dfd0;
-  --color-rose: #b83a5a;
-  --color-rose-bright: #d24a6d;
 }
-html { scroll-behavior: smooth; }
-body { font-family: var(--font-sans); background: var(--color-mist); color: var(--color-ink); }
-h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.03em; }
-:focus-visible { outline: 3px solid var(--color-rose-bright); outline-offset: 3px; border-radius: 6px; }
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.32,.72,0,1), transform .8s cubic-bezier(.32,.72,0,1); }
-.reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } }
+:root {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --bg: #f1f5f0; --fg: #14251a; --muted: #4a5d50; --surface: #ffffff; --surface2: #e5ede3;
+  --line: #d3ddd0; --field-line: #7d907f; --brand: #1b4a2e; --brand-ink: #eaf3ec;
+  --accent: #b83a5a; --accent-hover: #cf4a6c; --accent-ink: #ffffff; --accent-soft: #f5dfe5; --error: #b42318;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1a12; --fg: #e8f0e9; --muted: #a9bbae; --surface: #15271b; --surface2: #1c3324;
+    --line: #2a4232; --field-line: #6f8a76; --brand: #12301d; --brand-ink: #e8f0e9;
+    --accent: #e0607f; --accent-hover: #ea7893; --accent-ink: #1a0a10; --accent-soft: #3a1a24; --error: #ff8f85;
+  }
+}
