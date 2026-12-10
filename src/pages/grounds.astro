@@ -1,0 +1,16 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+const tone = ['var(--card)', 'var(--acc-soft)', 'var(--brand)', 'var(--card)', 'var(--acc-soft)', 'var(--card)'];
+---
+<Shell title="Grounds">
+  <section class="mx-auto max-w-6xl px-5 pb-24 pt-28 md:px-12">
+    <h1 class="reveal max-w-3xl text-5xl md:text-7xl">Everything on the farm, in one walk.</h1>
+    <div class="mt-12 grid gap-4 md:grid-cols-6">
+      <img src="/img/orchard.webp" alt="Mango orchard with a wooden picnic table" class="reveal h-72 w-full rounded-[2rem] object-cover md:col-span-3 md:h-full" fetchpriority="high" />
+      <img src="/img/cabin.webp" alt="Wooden farm cabin bedroom looking onto green rice fields" class="reveal h-72 w-full rounded-[2rem] object-cover md:col-span-3 md:h-full" style="--i:1" />
+      {site.areas.map(([ic, t, d], i) => <div class="reveal flex min-h-52 flex-col justify-between rounded-[2rem] p-7 md:col-span-2" style={`background:${tone[i]};color:${i === 2 ? 'var(--brand-fg)' : 'var(--fg)'};box-shadow:0 0 0 1px var(--line);--i:${i % 3}`}><Icon name={ic} class="h-9 w-9" /><div class="mt-10"><h2 class="text-2xl">{t}</h2><p class="mt-2 opacity-80">{d}</p></div></div>)}
+    </div>
+  </section>
+</Shell>

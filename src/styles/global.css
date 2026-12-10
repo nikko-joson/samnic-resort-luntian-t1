@@ -1,23 +1,35 @@
 @import "tailwindcss";
 @import "@fontsource-variable/bricolage-grotesque";
 @import "@fontsource-variable/figtree";
-@import "./base.css";
 
 @theme {
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
 }
-:root {
-  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
-  --bg: #f1f5f0; --fg: #14251a; --muted: #4a5d50; --surface: #ffffff; --surface2: #e5ede3;
-  --line: #d3ddd0; --field-line: #7d907f; --brand: #1b4a2e; --brand-ink: #eaf3ec;
-  --accent: #b83a5a; --accent-hover: #cf4a6c; --accent-ink: #ffffff; --accent-soft: #f5dfe5; --error: #b42318;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e1a12; --fg: #e8f0e9; --muted: #a9bbae; --surface: #15271b; --surface2: #1c3324;
-    --line: #2a4232; --field-line: #6f8a76; --brand: #12301d; --brand-ink: #e8f0e9;
-    --accent: #e0607f; --accent-hover: #ea7893; --accent-ink: #1a0a10; --accent-soft: #3a1a24; --error: #ff8f85;
-  }
-}
+:root { --bg:#f1f5ef; --fg:#14251a; --muted:#475a4d; --card:#ffffff; --line:#d1dccf; --brand:#1b4a2e; --brand-fg:#eaf3ec; --acc:#b83a5a; --acc-fg:#ffffff; --acc-soft:#f5dfe5; --field:#7d907f; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0e1a12; --fg:#e8f0e9; --muted:#a9bbae; --card:#15271b; --line:#2a4232; --brand:#12301d; --brand-fg:#e8f0e9; --acc:#e0607f; --acc-fg:#1a0a10; --acc-soft:#3a1a24; --field:#6f8a76; } }
+html { scroll-behavior:smooth; background:var(--bg); }
+body { font-family:var(--font-sans); background:var(--bg); color:var(--fg); -webkit-font-smoothing:antialiased; }
+h1,h2,h3 { font-family:var(--font-display); letter-spacing:-0.025em; line-height:1.02; font-weight:600; }
+.muted{color:var(--muted)} .acc{color:var(--acc)}
+.card{background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.btn{display:inline-flex;align-items:center;gap:.75rem;padding:.5rem .5rem .5rem 1.5rem;border-radius:9999px;background:var(--acc);color:var(--acc-fg);font-weight:700;white-space:nowrap;transition:transform .6s cubic-bezier(.32,.72,0,1),filter .6s cubic-bezier(.32,.72,0,1)}
+.btn:hover{filter:brightness(1.08)} .btn:active{transform:scale(.98)}
+.btn .orb{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:9999px;background:color-mix(in srgb,var(--acc-fg) 18%,transparent);transition:transform .6s cubic-bezier(.32,.72,0,1)}
+.btn:hover .orb{transform:translate(3px,-1px) scale(1.06)} .btn svg{width:1.1rem;height:1.1rem;fill:currentColor}
+.link{text-decoration:underline;text-underline-offset:4px;font-weight:700}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+.reveal{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity .9s cubic-bezier(.32,.72,0,1),transform .9s cubic-bezier(.32,.72,0,1),filter .9s cubic-bezier(.32,.72,0,1);transition-delay:calc(var(--i,0)*80ms)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.field{width:100%;border-radius:1rem;background:var(--card);color:var(--fg);padding:.9rem 1rem;box-shadow:0 0 0 1.5px var(--field)}
+.field[aria-invalid="true"]{box-shadow:0 0 0 2px #d92d20}
+.err{color:#d92d20;font-size:.875rem;margin-top:.4rem}
+.seg{display:flex;gap:.25rem;padding:.25rem;border-radius:9999px;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
+.seg button{flex:1;padding:.7rem 1rem;border-radius:9999px;font-weight:700;transition:background .5s cubic-bezier(.32,.72,0,1),color .5s cubic-bezier(.32,.72,0,1)}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--brand-fg)}
+.step{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:9999px;box-shadow:0 0 0 1.5px var(--field);font-size:1.4rem;font-weight:700;transition:transform .4s cubic-bezier(.32,.72,0,1)}
+.step:active{transform:scale(.92)}
+details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}.plus{transition:transform .5s cubic-bezier(.32,.72,0,1)}
+.snap{scroll-snap-type:x mandatory;scrollbar-width:none}.snap::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;filter:none;transition:none}.btn,.btn .orb,.plus,.step,.seg button{transition:none}}

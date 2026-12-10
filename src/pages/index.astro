@@ -1,89 +1,93 @@
 ---
-import Base from '../layouts/Base.astro';
-import Button from '../components/Button.astro';
+import Shell from '../layouts/Shell.astro';
 import Icon from '../components/Icon.astro';
-import Faq from '../components/Faq.astro';
-import InquiryForm from '../components/InquiryForm.astro';
 import { site } from '../data/site';
-const steps = [
-  ['calendar', 'Pick a date', 'Tell us the date and how many are coming.', 'md:col-span-5 md:col-start-1', 'bg-surface ring-1 ring-line'],
-  ['check', 'Get your total', 'We reply within a day with exact rates and inclusions.', 'md:col-span-4 md:col-start-6 md:mt-14', 'bg-accent-soft'],
-  ['heart', 'Hold it', 'A 50% deposit secures the date.', 'md:col-span-3 md:col-start-10 md:mt-28', 'bg-surface2'],
-];
 ---
-<Base>
-  <section class="grid min-h-[100dvh] md:grid-cols-[0.9fr_1.1fr]">
-    <div class="flex items-center bg-brand px-6 pb-14 pt-24 text-brand-ink md:px-14">
-      <div class="reveal max-w-md">
-        <h1 class="text-5xl md:text-6xl">Green days, cool water.</h1>
-        <p class="mt-5 text-lg opacity-80">Pool, farm and cabins an hour from Manila. Day tours start at ₱450.</p>
-        <div class="mt-8 flex flex-wrap items-center gap-3"><Button href="/inquire" label={site.cta} /><Button href="/rates" variant="ghost" label="See rates" /></div>
-      </div>
-    </div>
-    <div class="relative min-h-[50dvh]"><img src="/img/hero-pool.webp" alt="Resort pool surrounded by palm trees and thatched cottages at sunrise" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high" /></div>
+<Shell>
+  <section class="relative isolate flex min-h-[62dvh] items-end overflow-hidden rounded-b-[2.5rem] px-5 pb-28 pt-24 md:px-12 md:pb-32">
+    <img src="/img/hero-pool.webp" alt="Resort pool surrounded by palm trees and thatched cottages at sunrise" class="absolute inset-0 -z-10 h-full w-full object-cover" fetchpriority="high" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b2014] via-[#0b2014]/45 to-transparent"></div>
+    <div class="reveal mx-auto w-full max-w-6xl text-white"><h1 class="max-w-2xl text-5xl md:text-7xl">Green days, cool water.</h1><p class="mt-4 max-w-[42ch] text-lg text-white/85">Pool, farm and cabins an hour from Manila. Build your day below and see the total.</p></div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-24 md:py-32" aria-labelledby="rates-h">
-    <h2 id="rates-h" class="reveal text-4xl md:text-5xl">Rates, posted plainly.</h2>
-    <div class="mt-10 grid gap-8 md:grid-cols-[15rem_1fr]">
-      <div role="tablist" aria-label="Visit type" class="reveal flex gap-2 md:flex-col">
-        {site.rates.map((g, i) => <button role="tab" id={`tab-${g.key}`} aria-controls={`panel-${g.key}`} aria-selected={i === 0} data-k={g.key} class="tab rounded-full px-6 py-3.5 text-left text-lg font-semibold ring-1 ring-line transition duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] aria-selected:bg-brand aria-selected:text-brand-ink aria-selected:ring-transparent">{g.label}</button>)}
+  <section id="plan" class="relative z-10 mx-auto -mt-20 grid max-w-6xl gap-4 px-5 md:grid-cols-[1.15fr_0.85fr] md:px-12">
+    <div class="card reveal rounded-[2rem] p-2"><div class="space-y-7 rounded-[1.5rem] p-5 md:p-8">
+      <div><p class="mb-3 font-bold">What kind of visit</p><div class="seg" role="group" aria-label="Visit type"><button type="button" data-mode="day" aria-pressed="true">Day tour</button><button type="button" data-mode="night" aria-pressed="false">Overnight</button></div></div>
+      <div>
+        <label for="when" class="mb-2 block font-bold">Date</label><input id="when" type="date" class="field" />
       </div>
-      <div class="reveal rounded-[2rem] bg-surface p-2 ring-1 ring-line">
-        {site.rates.map((g, i) => (
-          <div role="tabpanel" id={`panel-${g.key}`} aria-labelledby={`tab-${g.key}`} data-p={g.key} hidden={i !== 0} class="rounded-[1.5rem] p-6 md:p-8">
-            <p class="text-muted">{g.note}</p>
-            <dl class="mt-4 divide-y divide-line">{g.rows.map(([a, b]) => <div class="flex items-baseline justify-between gap-6 py-4"><dt class="text-lg">{a}</dt><dd class="font-display text-3xl font-semibold text-accent">{b}</dd></div>)}</dl>
-          </div>
-        ))}
+      <div data-pane="day" class="space-y-5">
+        <div class="flex items-center justify-between gap-4"><div><p class="font-bold">Adults</p><p class="muted text-sm">₱450 each</p></div><div class="flex items-center gap-3"><button type="button" class="step" data-step="adults" data-d="-1" aria-label="Fewer adults">-</button><output id="adults" class="w-8 text-center font-display text-2xl font-bold">4</output><button type="button" class="step" data-step="adults" data-d="1" aria-label="More adults">+</button></div></div>
+        <div class="flex items-center justify-between gap-4"><div><p class="font-bold">Kids 3 to 12</p><p class="muted text-sm">₱350 each</p></div><div class="flex items-center gap-3"><button type="button" class="step" data-step="kids" data-d="-1" aria-label="Fewer kids">-</button><output id="kids" class="w-8 text-center font-display text-2xl font-bold">2</output><button type="button" class="step" data-step="kids" data-d="1" aria-label="More kids">+</button></div></div>
+        <label class="flex items-center justify-between gap-4 rounded-2xl p-4" style="box-shadow:0 0 0 1px var(--line)"><span><span class="block font-bold">Cottage</span><span class="muted text-sm">Up to 10 guests, ₱1,500</span></span><input id="cottage" type="checkbox" class="h-6 w-6 accent-[var(--acc)]" checked /></label>
+        <label class="flex items-center justify-between gap-4 rounded-2xl p-4" style="box-shadow:0 0 0 1px var(--line)"><span><span class="block font-bold">Karaoke</span><span class="muted text-sm">Add-on, ₱500</span></span><input id="karaoke" type="checkbox" class="h-6 w-6 accent-[var(--acc)]" /></label>
       </div>
-    </div>
-    <p class="mt-4 text-sm text-muted">Sample rates for concept purposes only.</p>
+      <div data-pane="night" hidden class="space-y-3">
+        <p class="font-bold">Pick a room</p>
+        {site.rooms.map(([n, g, p], i) => <button type="button" data-room={i} aria-pressed={i === 0} class="room flex w-full items-center justify-between gap-4 rounded-2xl p-4 text-left transition duration-500 aria-pressed:bg-[var(--brand)] aria-pressed:text-[var(--brand-fg)]" style="box-shadow:0 0 0 1px var(--line)"><span><span class="block text-lg font-bold">{n}</span><span class="text-sm opacity-75">Up to {g} guests, breakfast included</span></span><span class="font-display text-2xl font-bold">₱{p.toLocaleString('en-PH')}</span></button>)}
+      </div>
+    </div></div>
+
+    <aside aria-label="Your total" class="reveal self-start md:sticky md:top-6" style="--i:1"><div class="card rounded-[2rem] p-2"><div class="rounded-[1.5rem] p-6 md:p-8">
+      <p class="font-bold">Your plan</p>
+      <ul id="lines" class="mt-4 space-y-3"></ul>
+      <div class="mt-6 flex items-end justify-between pt-5" style="border-top:1px dashed var(--line)"><span class="font-bold">Estimated total</span><output id="total" class="font-display text-4xl font-bold acc">₱0</output></div>
+      <p class="muted mt-2 text-sm">Sample rates. A 50% deposit holds the date.</p>
+      <a id="go" href="/book" class="btn mt-6">{site.cta}<span class="orb"><Icon name="arrow" /></span></a>
+    </div></div></aside>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 pb-24 md:pb-32" aria-labelledby="grounds-h">
-    <h2 id="grounds-h" class="reveal text-4xl md:text-5xl">On the grounds.</h2>
+  <section class="mx-auto max-w-6xl px-5 py-24 md:px-12 md:py-32" aria-labelledby="g-h">
+    <h2 id="g-h" class="reveal text-4xl md:text-5xl">What you get to use.</h2>
     <div class="mt-10 grid gap-4 md:grid-cols-4">
-      <figure class="reveal relative overflow-hidden rounded-[2rem] md:col-span-2 md:row-span-2"><img src="/img/orchard.webp" alt="Mango orchard with a wooden picnic table" loading="lazy" class="h-full min-h-72 w-full object-cover" /><figcaption class="absolute inset-x-4 bottom-4 rounded-2xl bg-surface/90 px-4 py-3 text-sm font-medium backdrop-blur">Mango orchard and picnic tables</figcaption></figure>
-      <figure class="reveal relative overflow-hidden rounded-[2rem] md:col-span-2" style="--i:1"><img src="/img/cabin.webp" alt="Wooden farm cabin bedroom looking onto green rice fields" loading="lazy" class="h-full min-h-60 w-full object-cover" /><figcaption class="absolute inset-x-4 bottom-4 rounded-2xl bg-surface/90 px-4 py-3 text-sm font-medium backdrop-blur">Farm cabins with field views</figcaption></figure>
-      <div class="reveal flex min-h-44 flex-col justify-between rounded-[2rem] bg-brand p-6 text-brand-ink" style="--i:2"><Icon name="pool" class="h-8 w-8" /><p class="text-lg font-semibold">Two pools and a kiddie pool</p></div>
-      <div class="reveal flex min-h-44 flex-col justify-between rounded-[2rem] bg-accent-soft p-6" style="--i:3"><Icon name="fish" class="h-8 w-8" /><p class="text-lg font-semibold">Fishing pond and farm walk</p></div>
-      <div class="reveal flex min-h-40 items-center justify-between gap-6 rounded-[2rem] bg-gradient-to-br from-brand to-[#2f6a45] p-7 text-brand-ink md:col-span-4" style="--i:1"><div><p class="font-display text-3xl">Covered pavilion for up to 80 guests.</p><p class="mt-2 opacity-80">Reunions, birthdays, team days.</p></div><Icon name="tent" class="hidden h-12 w-12 shrink-0 md:block" /></div>
+      <figure class="reveal relative min-h-72 overflow-hidden rounded-[2rem] md:col-span-2 md:row-span-2"><img src="/img/orchard.webp" alt="Mango orchard with a wooden picnic table" loading="lazy" class="absolute inset-0 h-full w-full object-cover" /></figure>
+      <figure class="reveal relative min-h-56 overflow-hidden rounded-[2rem] md:col-span-2" style="--i:1"><img src="/img/cabin.webp" alt="Wooden farm cabin bedroom looking onto green rice fields" loading="lazy" class="absolute inset-0 h-full w-full object-cover" /></figure>
+      <div class="reveal flex min-h-44 flex-col justify-between rounded-[2rem] p-6" style="background:var(--brand);color:var(--brand-fg);--i:2"><Icon name="pool" class="h-8 w-8" /><p class="text-lg font-bold">Two pools and a kiddie pool</p></div>
+      <div class="reveal flex min-h-44 flex-col justify-between rounded-[2rem] p-6" style="background:var(--acc-soft);--i:3"><Icon name="fish" class="acc h-8 w-8" /><p class="text-lg font-bold">Fishing pond and farm walk</p></div>
+    </div>
+    <p class="mt-6"><a href="/grounds" class="link">Explore the grounds</a></p>
+  </section>
+
+  <section class="px-5 pb-24 md:px-12 md:pb-32" aria-labelledby="ev-h">
+    <div class="mx-auto max-w-6xl"><h2 id="ev-h" class="reveal text-4xl md:text-5xl">Hosting a big day?</h2></div>
+    <div class="snap mt-10 flex gap-4 overflow-x-auto px-0 pb-2 md:mx-auto md:max-w-6xl">
+      {site.events.map(([n, d, p], i) => <a href="/events" class="card reveal w-[80%] shrink-0 snap-start rounded-[2rem] p-7 md:w-[22rem]" style={`--i:${i}`}><Icon name="confetti" class="acc h-9 w-9" /><h3 class="mt-10 text-2xl">{n}</h3><p class="muted mt-2">{d}</p><p class="mt-6 font-display text-3xl font-bold acc">{p}</p></a>)}
     </div>
   </section>
 
-  <section class="pb-24 md:pb-32" aria-labelledby="todo-h">
-    <div class="mx-auto flex max-w-6xl items-end justify-between gap-6 px-5"><h2 id="todo-h" class="reveal text-4xl md:text-5xl">Things to do.</h2><a href="/activities" class="hidden text-sm font-semibold underline underline-offset-4 md:block">See all activities</a></div>
-    <div class="snap-row mt-10 flex snap-x gap-4 overflow-x-auto px-5 pb-2 md:px-[max(1.25rem,calc((100vw-72rem)/2+1.25rem))]">
-      {site.activities.map((a, i) => <article class="lift w-72 shrink-0 snap-start rounded-[2rem] bg-surface p-7 ring-1 ring-line"><Icon name={a.icon} class="h-9 w-9 text-accent" /><h3 class="mt-10 text-2xl">{a.title}</h3><p class="mt-2 text-muted">{a.text}</p></article>)}
-    </div>
-  </section>
-
-  <section class="mx-auto max-w-6xl px-5 pb-24 md:pb-32" aria-labelledby="how-h">
-    <h2 id="how-h" class="reveal text-4xl md:text-5xl">Booking takes three moves.</h2>
-    <div class="mt-10 grid gap-4 md:grid-cols-12">
-      {steps.map(([ic, t, d, pos, tone], i) => <div class={`reveal lift rounded-[2rem] p-7 ${pos} ${tone}`} style={`--i:${i}`}><Icon name={ic} class="h-9 w-9 text-accent" /><h3 class="mt-10 text-2xl">{t}</h3><p class="mt-2 text-muted">{d}</p></div>)}
-    </div>
-  </section>
-
-  <section class="bg-brand px-5 py-24 text-brand-ink md:py-32" aria-labelledby="inq-h">
-    <div class="mx-auto max-w-3xl"><h2 id="inq-h" class="reveal text-4xl md:text-5xl">Check your date.</h2><p class="mt-3 opacity-80">One form. We reply within a day.</p><div class="mt-10 text-fg"><InquiryForm site={site} /></div></div>
-  </section>
-
-  <section class="mx-auto max-w-6xl px-5 py-24 md:py-32" aria-labelledby="faq-h">
-    <div class="grid gap-10 md:grid-cols-[1fr_1.5fr]"><div><h2 id="faq-h" class="reveal text-4xl md:text-5xl md:sticky md:top-28">Good to know.</h2></div><div class="reveal"><Faq items={site.faqs.slice(0, 4)} /><a href="/faq" class="mt-6 inline-block text-sm font-semibold underline underline-offset-4">More questions</a></div></div>
-  </section>
-
-  <section class="bg-surface2 px-5 py-20 md:py-28" aria-labelledby="here-h">
-    <div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
-      <div><h2 id="here-h" class="reveal font-display text-6xl md:text-8xl">{site.driveTime}</h2><p class="reveal mt-4 text-muted">From Manila via NLEX. Free parking on site.</p><a href="/getting-here" class="mt-6 inline-block text-sm font-semibold underline underline-offset-4">Directions</a></div>
-      <ul class="reveal grid gap-5">{site.routes.slice(0, 2).map((r) => <li class="flex gap-4"><Icon name={r.icon} class="h-7 w-7 shrink-0 text-accent" /><p><strong>{r.title}.</strong> <span class="text-muted">{r.text}</span></p></li>)}</ul>
-    </div>
-  </section>
   <script is:inline>
-    document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', x === b));
-      document.querySelectorAll('[data-p]').forEach((p) => (p.hidden = p.dataset.p !== b.dataset.k));
+    const R = { adult: 450, kid: 350, cottage: 1500, karaoke: 500 };
+    const rooms = [['Farm Cabin', 4200], ['Family Villa', 7800], ['Barkada Hall', 11500]];
+    const st = { mode: 'day', adults: 4, kids: 2, room: 0 };
+    const peso = (n) => '₱' + n.toLocaleString('en-PH');
+    const $ = (s) => document.querySelector(s);
+    function calc() {
+      const L = []; let t = 0;
+      if (st.mode === 'day') {
+        if (st.adults) { L.push([st.adults + ' adults', st.adults * R.adult]); }
+        if (st.kids) { L.push([st.kids + ' kids', st.kids * R.kid]); }
+        if ($('#cottage').checked) L.push(['Cottage', R.cottage]);
+        if ($('#karaoke').checked) L.push(['Karaoke', R.karaoke]);
+      } else { L.push([rooms[st.room][0] + ', 1 night', rooms[st.room][1]]); }
+      L.forEach((l) => (t += l[1]));
+      $('#lines').innerHTML = L.length ? L.map((l) => '<li class="flex justify-between gap-4"><span>' + l[0] + '</span><span class="font-bold">' + peso(l[1]) + '</span></li>').join('') : '<li class="muted">Add guests to see a total.</li>';
+      $('#total').textContent = peso(t);
+      try { sessionStorage.setItem('luntianPlan', JSON.stringify({ mode: st.mode, date: $('#when').value, lines: L.map((l) => l[0] + ' ' + peso(l[1])), total: peso(t) })); } catch (e) {}
+    }
+    document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => {
+      st.mode = b.dataset.mode;
+      document.querySelectorAll('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      document.querySelector('[data-pane=day]').hidden = st.mode !== 'day';
+      document.querySelector('[data-pane=night]').hidden = st.mode !== 'night';
+      calc();
     }));
+    document.querySelectorAll('.step').forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.step; st[k] = Math.max(k === 'adults' ? 1 : 0, Math.min(40, st[k] + Number(b.dataset.d))); $('#' + k).textContent = st[k]; calc();
+    }));
+    document.querySelectorAll('.room').forEach((b) => b.addEventListener('click', () => {
+      st.room = Number(b.dataset.room); document.querySelectorAll('.room').forEach((x) => x.setAttribute('aria-pressed', x === b)); calc();
+    }));
+    ['#cottage', '#karaoke', '#when'].forEach((s) => $(s).addEventListener('change', calc));
+    calc();
   </script>
-</Base>
+</Shell>

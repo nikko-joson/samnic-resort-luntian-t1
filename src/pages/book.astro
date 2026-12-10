@@ -1,0 +1,27 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Icon from '../components/Icon.astro';
+---
+<Shell title="Check my date">
+  <section class="mx-auto max-w-2xl px-5 pb-24 pt-28">
+    <h1 class="reveal text-5xl md:text-6xl">Check your date.</h1>
+    <p class="muted mt-4">One form. We reply within a day with availability and your exact total.</p>
+    <div id="plan" hidden class="card mt-8 rounded-[2rem] p-6"><p class="font-bold">Your plan from the planner</p><ul id="pl" class="muted mt-3 space-y-1"></ul><p class="mt-4 font-display text-3xl font-bold acc" id="pt"></p></div>
+    <form id="f" novalidate class="mt-8 space-y-6">
+      <div><label for="n" class="mb-2 block font-bold">Full name</label><input id="n" required autocomplete="name" class="field" /><p class="err" hidden></p></div>
+      <div><label for="m" class="mb-2 block font-bold">Mobile number</label><input id="m" required inputmode="tel" autocomplete="tel" class="field" /><p class="err" hidden></p></div>
+      <div><label for="d" class="mb-2 block font-bold">Preferred date</label><input id="d" type="date" required class="field" /><p class="err" hidden></p></div>
+      <div><label for="s" class="mb-2 block font-bold">Anything we should know</label><textarea id="s" rows="3" class="field"></textarea></div>
+      <p class="muted text-sm">By sending this you agree to our <a href="/privacy" class="link">privacy notice</a> under the Data Privacy Act of 2012.</p>
+      <button class="btn" type="submit">Send inquiry<span class="orb"><Icon name="arrow" /></span></button>
+    </form>
+    <p id="ok" hidden class="card mt-8 rounded-[2rem] p-6">Thank you. This is a sample form, so nothing was sent.</p>
+  </section>
+  <script is:inline>
+    try { const p = JSON.parse(sessionStorage.getItem('luntianPlan') || 'null'); if (p && p.total && p.total !== '₱0') { document.getElementById('plan').hidden = false; document.getElementById('pl').innerHTML = p.lines.map((l) => '<li>' + l + '</li>').join(''); document.getElementById('pt').textContent = p.total; if (p.date) document.getElementById('d').value = p.date; } } catch (e) {}
+    const f = document.getElementById('f');
+    f.addEventListener('submit', (e) => { e.preventDefault(); let bad = false;
+      f.querySelectorAll('[required]').forEach((i) => { const p = i.parentElement.querySelector('.err'); const miss = !i.value.trim(); i.setAttribute('aria-invalid', miss); p.hidden = !miss; p.textContent = miss ? 'Please fill this in.' : ''; if (miss) bad = true; });
+      if (!bad) { f.hidden = true; document.getElementById('ok').hidden = false; } });
+  </script>
+</Shell>
